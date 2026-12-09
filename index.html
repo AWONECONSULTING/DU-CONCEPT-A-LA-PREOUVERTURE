@@ -1040,7 +1040,7 @@ function isValid(){return store.get('valid')===selSig()}
 let sending=false;
 function updateLock(){const ok=isValid();const a=document.querySelector('.activ');if(a)a.classList.toggle('locked',!ok);
   const v=$('valid');if(v&&!sending){v.textContent=ok?'Sélection validée ✓':(store.get('everSent')?'Revalider ma sélection':'Je valide ma sélection');v.classList.toggle('ok',ok);v.disabled=ok}
-  if(ok)$('alertV').classList.remove('on');
+  if(ok){$('alertV').classList.remove('on');if($('msg').dataset.k==='chg'){$('msg').textContent='Vous êtes revenu à la sélection déjà validée : les paiements sont à nouveau disponibles.';$('msg').dataset.k='back'}}
   if(!ok&&store.get('valid')&&$('msg').dataset.k!=='chg'){$('msg').textContent="Vous avez modifié votre sélection : validez-la à nouveau pour qu'AWONE reçoive la version à jour et pour débloquer les paiements.";$('msg').dataset.k='chg'}}
 function recapData(){
   const on=OPTS.filter(o=>picked[o.id]);let hon=0;on.forEach(o=>{if(!(o.id==='cm'&&nets.length<2))hon+=oPrice(o)});
